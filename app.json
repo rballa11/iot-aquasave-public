@@ -3,7 +3,7 @@
     "name": "iot_wellness",
     "slug": "iot_wellness",
     "version": "1.0.0",
-
+    "newArchEnabled": true,
     "scheme": "iot_wellness",
     "web": {
       "bundler": "metro",
