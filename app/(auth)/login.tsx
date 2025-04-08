@@ -1,17 +1,11 @@
 import { useRouter } from 'expo-router';
 import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  Pressable,
-  Alert,
-  Switch,
+  View, Text, TextInput, TouchableOpacity, StyleSheet, Pressable,
+  Alert, Switch, Image, KeyboardAvoidingView, ScrollView, Platform
 } from 'react-native';
 import { useState, useEffect } from 'react';
 
-export default function WelcomeAuthScreen() {
+export default function LoginScreen() {
   const router = useRouter();
 
   const [mode, setMode] = useState<'none' | 'login' | 'signup'>('none');
@@ -52,146 +46,105 @@ export default function WelcomeAuthScreen() {
       return;
     }
     setError('');
-    const action = mode === 'login' ? 'logged in' : 'signed up';
-    const label = mode === 'login' ? 'Username' : 'Email';
-
-    Alert.alert('Success ✅', `You have successfully ${action}.\n\n${label}: ${emailOrUsername}\nPassword: ${password}`, [
-      { text: 'OK', onPress: () => router.push('/(auth)/guide') },
-    ]);
+    router.push('/(auth)/guide');
   };
 
   return (
-    <View style={styles.container}>
-      {/* Logo + App Name */}
-      <View style={styles.logo} />
-      <Text style={styles.title}>Sprinklerify</Text>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+        <View style={styles.logoCircle}>
+          <Image source={require('../../assets/aquasave.png')} style={styles.logo} />
+        </View>
+        <Text style={styles.title}>AquaSave</Text>
 
-      {/* Buttons or Form */}
-      {mode === 'none' && (
-        <>
-          <TouchableOpacity style={styles.button} onPress={() => setMode('login')}>
-            <Text style={styles.buttonText}>Log in</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.button} onPress={() => setMode('signup')}>
-            <Text style={styles.buttonText}>Sign Up</Text>
-          </TouchableOpacity>
-        </>
-      )}
-
-      {mode !== 'none' && (
-        <>
-          {/* Username or Email */}
-          <TextInput
-            style={styles.input}
-            placeholder={mode === 'login' ? 'Username' : 'Email'}
-            placeholderTextColor="#999"
-            value={emailOrUsername}
-            onChangeText={setEmailOrUsername}
-            autoCapitalize="none"
-            keyboardType={mode === 'login' ? 'default' : 'email-address'}
-          />
-
-          {/* Password Field with Eye Icon */}
-          <View style={styles.passwordContainer}>
+        {mode === 'none' ? (
+          <>
+            <TouchableOpacity style={styles.button} onPress={() => setMode('login')}>
+              <Text style={styles.buttonText}>Log in</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button} onPress={() => setMode('signup')}>
+              <Text style={styles.buttonText}>Sign Up</Text>
+            </TouchableOpacity>
+          </>
+        ) : (
+          <>
             <TextInput
-              style={{ flex: 1, fontSize: 16, color: '#333' }}
-              placeholder="Password"
+              style={styles.input}
+              placeholder={mode === 'login' ? 'Username' : 'Email'}
               placeholderTextColor="#999"
-              secureTextEntry={secureText}
-              value={password}
-              onChangeText={setPassword}
+              value={emailOrUsername}
+              onChangeText={setEmailOrUsername}
+              autoCapitalize="none"
             />
-            <Pressable onPress={togglePasswordVisibility}>
-              <Text style={{ fontSize: 18 }}>{secureText ? '👁️' : '👁️‍🗨️'}</Text>
-            </Pressable>
-          </View>
+            <View style={styles.passwordContainer}>
+              <TextInput
+                style={{ flex: 1, fontSize: 16 }}
+                placeholder="Password"
+                placeholderTextColor="#999"
+                secureTextEntry={secureText}
+                value={password}
+                onChangeText={setPassword}
+              />
+              <Pressable onPress={togglePasswordVisibility}>
+                <Text style={{ fontSize: 18 }}>{secureText ? '👁️' : '👁️‍🗨️'}</Text>
+              </Pressable>
+            </View>
 
-          {!!passwordStrength && (
-            <Text
-              style={[
-                styles.strength,
-                {
-                  color:
-                    passwordStrength === 'Strong'
-                      ? 'green'
-                      : passwordStrength === 'Medium'
-                      ? 'orange'
-                      : 'red',
-                },
-              ]}>
-              Password Strength: {passwordStrength}
-            </Text>
-          )}
+            {!!passwordStrength && (
+              <Text style={{
+                color: passwordStrength === 'Strong' ? 'green' : passwordStrength === 'Medium' ? 'orange' : 'red',
+                marginBottom: 8
+              }}>
+                Password Strength: {passwordStrength}
+              </Text>
+            )}
 
-          {/* Remember Me Toggle */}
-          <View style={styles.rememberContainer}>
-            <Switch value={rememberMe} onValueChange={setRememberMe} />
-            <Text style={styles.rememberLabel}>Remember me</Text>
-          </View>
+            <View style={styles.switchRow}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Switch value={rememberMe} onValueChange={setRememberMe} />
+                <Text style={{ marginLeft: 6 }}>Remember me</Text>
+              </View>
+              <TouchableOpacity>
+                <Text style={{ color: '#007AFF' }}>Forgot Password?</Text>
+              </TouchableOpacity>
+            </View>
 
-          {/* Forgot Password */}
-          <TouchableOpacity style={styles.forgotLink}>
-            <Text style={styles.forgotText}>Forgot Password?</Text>
-          </TouchableOpacity>
+            {error && <Text style={styles.error}>{error}</Text>}
 
-          {/* Error Message */}
-          {error ? <Text style={styles.error}>{error}</Text> : null}
-
-          {/* Submit */}
-          <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-            <Text style={styles.buttonText}>{mode === 'login' ? 'Log in' : 'Sign Up'}</Text>
-          </TouchableOpacity>
-        </>
-      )}
-    </View>
+            <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+              <Text style={styles.buttonText}>{mode === 'login' ? 'Log in' : 'Sign Up'}</Text>
+            </TouchableOpacity>
+          </>
+        )}
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', padding: 24 },
-  logo: { width: 160, height: 160, borderRadius: 80, backgroundColor: '#ccc', marginBottom: 24 },
-  title: { fontSize: 18, marginBottom: 32 },
-  button: {
-    width: 200,
-    backgroundColor: '#d3d3d3',
-    paddingVertical: 12,
-    borderRadius: 30,
-    alignItems: 'center',
-    marginTop: 16,
+  container: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: '#fff' },
+  logoCircle: {
+    width: 160, height: 160, borderRadius: 80, backgroundColor: '#caf0f8',
+    justifyContent: 'center', alignItems: 'center', marginBottom: 12
   },
-  buttonText: { fontSize: 16 },
+  logo: { width: 150, height: 115, resizeMode: 'contain' },
+  title: { fontSize: 28, fontFamily: 'serif', marginBottom: 32 },
   input: {
-    width: '100%',
-    height: 50,
-    borderColor: '#ccc',
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    fontSize: 16,
-    backgroundColor: '#f9f9f9',
-    marginBottom: 16,
+    width: 300, height: 50, borderRadius: 10, backgroundColor: '#e6f0ff',
+    paddingHorizontal: 16, fontSize: 16, marginBottom: 16
   },
   passwordContainer: {
-    width: '100%',
-    height: 50,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f9f9f9',
-    borderColor: '#ccc',
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    marginBottom: 16,
+    flexDirection: 'row', alignItems: 'center', backgroundColor: '#e6f0ff',
+    borderRadius: 10, paddingHorizontal: 16, width: 300, height: 50, marginBottom: 20
   },
-  strength: { fontSize: 14, marginBottom: 12 },
-  rememberContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    marginBottom: 10,
+  button: {
+    backgroundColor: '#caf0f8', paddingVertical: 12, borderRadius: 30,
+    width: 160, alignItems: 'center', marginTop: 25
   },
-  rememberLabel: { marginLeft: 10, fontSize: 14 },
-  forgotLink: { alignSelf: 'flex-end', marginBottom: 10 },
-  forgotText: { fontSize: 14, color: '#007AFF' },
-  error: { color: '#d9534f', marginBottom: 8, textAlign: 'center' },
+  buttonText: { fontSize: 20, fontFamily: 'serif', color: '#000' },
+  switchRow: {
+    width: 300, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+    marginBottom: 10
+  },
+  error: { color: 'red', textAlign: 'center', marginBottom: 10 }
 });
