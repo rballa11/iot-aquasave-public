@@ -1,6 +1,5 @@
 import { Redirect } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { ScreenContent } from '~/components/ScreenContent';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import RadiusSelector from '../(auth)/RadiusSelector';
