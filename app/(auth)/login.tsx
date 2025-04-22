@@ -8,8 +8,11 @@ import {
   Pressable,
   Alert,
   Switch,
+  ImageBackground,
 } from 'react-native';
 import { useState, useEffect } from 'react';
+
+
 
 export default function WelcomeAuthScreen() {
   const router = useRouter();
@@ -65,7 +68,13 @@ export default function WelcomeAuthScreen() {
   return (
     <View style={styles.container}>
       {/* Logo + App Name */}
-      <View style={styles.logo} />
+      {/* <View style={styles.logo} /> */}
+      
+      <ImageBackground
+        source={require('./aquasave.png')}
+        style={styles.logo}
+        resizeMode="cover"
+      ></ImageBackground>
       <Text style={styles.title}>Sprinklerify</Text>
 
       {/* Buttons or Form */}
@@ -151,7 +160,7 @@ export default function WelcomeAuthScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', padding: 24 },
-  logo: { width: 160, height: 160, borderRadius: 80, backgroundColor: '#ccc', marginBottom: 24 },
+  logo: { width: 160, height: 160, borderRadius: 80, backgroundColor: "#fff", marginBottom: 24 },
   title: { fontSize: 18, marginBottom: 32 },
   button: {
     width: 200,
