@@ -22,7 +22,7 @@ export default function UserGuideScreen() {
 
       <TouchableOpacity
         style={styles.nextButton}
-        onPress={() => router.replace('/(tabs)')}>
+        onPress={() => router.replace('/(auth)/map')}>
         <Text style={styles.nextButtonText}>Next →</Text>
       </TouchableOpacity>
     </View>

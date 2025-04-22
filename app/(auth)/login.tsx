@@ -35,6 +35,7 @@ export default function WelcomeAuthScreen() {
   }, [password]);
 
   const validateInputs = () => {
+    return false;
     if (mode === 'login') {
       if (!emailOrUsername) return 'Please enter your username.';
     } else {
@@ -46,18 +47,19 @@ export default function WelcomeAuthScreen() {
   };
 
   const handleSubmit = () => {
-    const validation = validateInputs();
-    if (validation) {
-      setError(validation);
-      return;
-    }
-    setError('');
+    // const validation = validateInputs();
+    // if (validation) {
+    //   setError(validation);
+    //   return;
+    // }
+    //setError('');
     const action = mode === 'login' ? 'logged in' : 'signed up';
     const label = mode === 'login' ? 'Username' : 'Email';
-
+    console.log("Passed");
     Alert.alert('Success ✅', `You have successfully ${action}.\n\n${label}: ${emailOrUsername}\nPassword: ${password}`, [
       { text: 'OK', onPress: () => router.push('/(auth)/guide') },
     ]);
+
   };
 
   return (
