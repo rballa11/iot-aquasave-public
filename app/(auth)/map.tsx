@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
+//error with the import
 import MapView, { Marker } from 'react-native-maps';
 import axios from 'axios';
 import { useRouter } from 'expo-router';
