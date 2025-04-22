@@ -1,11 +1,13 @@
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
+import Logo from '~/components/Logo';
 
 export default function UserGuideScreen() {
   const router = useRouter();
 
   return (
     <View style={styles.container}>
+      <Logo style={styles.topCornerLogo} />
       <Text style={styles.title}>Sprinklerify</Text>
       <Text style={styles.label}>User guide:</Text>
 
@@ -30,7 +32,8 @@ export default function UserGuideScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, backgroundColor: '#fffbea' },
+  topCornerLogo: {marginTop: 5, marginLeft: 285},
+  container: { flex: 1, padding: 24, backgroundColor: '#fff' },
   title: { fontSize: 18, marginBottom: 24 },
   label: { fontSize: 16, marginBottom: 12 },
   scroll: {
