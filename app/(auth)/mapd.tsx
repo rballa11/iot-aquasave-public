@@ -12,11 +12,13 @@ export default function Map() {
         longitudeDelta: 0.5,
       };
     const router = useRouter();
+    const MAP_KEY = 'b9d3913527ef986e630bf3a200c6c12f';
+    const FIRE_API_URL = 'https://firms.modaps.eosdis.nasa.gov/mapserver/mapkey_status/?MAP_KEY=' + MAP_KEY;
+    
   return (
     <View style={styles.container}>
       <MapView style={styles.map} 
       initialRegion={initialRegion} 
-      showsMyLocationButton={true}
       />
     </View>
   );

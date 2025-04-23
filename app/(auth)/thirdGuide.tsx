@@ -22,7 +22,7 @@ const ThirdGuide = () => {
 
       <TouchableOpacity
         style={styles.nextButton}
-        onPress={() => router.replace('/(auth)/mapd')}>
+        onPress={() => router.replace('/(auth)/map')}>
         <Text style={styles.nextButtonText}>Next →</Text>
       </TouchableOpacity>
     </View>
