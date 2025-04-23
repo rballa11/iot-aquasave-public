@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity } from 'react-native';
 //error with the import
 import MapView, { Marker } from 'react-native-maps';
 import axios from 'axios';
 import { useRouter } from 'expo-router';
+import Logo from '~/components/Logo';
 
 
 const MapScreen = () => {
@@ -27,7 +28,7 @@ const MAP_KEY = 'b9d3913527ef986e630bf3a200c6c12f';
           };
         });
 
-        console.log('Fire data response:', data);
+        //console.log('Fire data response:', data);
         setFireData(data);
 
       } catch (error) {
@@ -45,28 +46,35 @@ const MAP_KEY = 'b9d3913527ef986e630bf3a200c6c12f';
       {loading ? (
         <ActivityIndicator size="large" color="#FF4500" style={styles.loader} />
       ) : (
-        <MapView
-          style={styles.map}
-          initialRegion={{
-            latitude: -5.67541,
-            longitude: 11.92747,
-            latitudeDelta: 0.5,
-            longitudeDelta: 0.5,
-          }}
-        >
-          {fireData.map((fire, index) => (
-            <Marker
-              key={index}
-              coordinate={{
-                latitude: fire.latitude,
-                longitude: fire.longitude,
-              }}
-              title="Wildfire"
-              description={`Brightness: ${fire.brightness}`}
-              pinColor="red"
-            />
-          ))}
-        </MapView>
+        
+          <MapView
+            style={styles.map}
+            initialRegion={{
+              latitude: 31,
+              longitude: -97,
+              latitudeDelta: 15,
+              longitudeDelta: 15,
+            }}
+          >
+            {fireData.map((fire, index) => (
+              <Marker
+                key={index}
+                coordinate={{
+                  latitude: fire.latitude,
+                  longitude: fire.longitude,
+                }}
+                title="Wildfire"
+                description={`Brightness: ${fire.brightness}`}
+                pinColor="red"
+              />
+            ))}
+            <Logo style={{ position: 'absolute', top: 10, right: 10 } } />
+            <TouchableOpacity
+              style={styles.nextButton}
+              onPress={() => router.replace('/(auth)/button')}>
+              <Text style={styles.nextButtonText}>Next →</Text>
+            </TouchableOpacity>
+          </MapView>
       )}
     </View>
   );
@@ -82,6 +90,18 @@ const styles = StyleSheet.create({
   loader: {
     flex: 1,
     justifyContent: 'center',
+  },
+  nextButton: {
+    alignSelf: 'flex-end',
+    backgroundColor: '#ADD8E6',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 20,
+    marginTop: 625,
+    marginRight: 10,
+  },
+  nextButtonText: {
+    fontSize: 14,
   },
 });
 

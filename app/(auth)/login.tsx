@@ -59,7 +59,7 @@ export default function WelcomeAuthScreen() {
     const action = mode === 'login' ? 'logged in' : 'signed up';
     const label = mode === 'login' ? 'Username' : 'Email';
     console.log("Passed");
-    Alert.alert('Success ✅', `You have successfully ${action}.\n\n${label}: ${emailOrUsername}\nPassword: ${password}`, [
+    Alert.alert('Success ✅', `You have successfully ${action}.\n\n${label}: ${emailOrUsername}\n`, [
       { text: 'OK', onPress: () => router.push('/(auth)/guide') },
     ]);
 
