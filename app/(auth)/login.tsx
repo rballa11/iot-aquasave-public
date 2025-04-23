@@ -161,7 +161,7 @@ export default function WelcomeAuthScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', padding: 24 },
   logo: { width: 160, height: 160, borderRadius: 80, backgroundColor: "#fff", marginBottom: 24 },
-  title: { fontSize: 18, marginBottom: 32 },
+  title: { fontSize: 18, marginBottom: 32, fontFamily: 'Iowan Old Style',},
   button: {
     width: 200,
     backgroundColor: '#d3d3d3',
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 16,
   },
-  buttonText: { fontSize: 16 },
+  buttonText: { fontSize: 16, fontFamily: 'Iowan Old Style',},
   input: {
     width: '100%',
     height: 50,

@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ImageBackground } from 'react-native';
 import { useRouter } from 'expo-router';
 import Logo from '~/components/Logo';
 
@@ -8,23 +8,18 @@ export default function UserGuideScreen() {
   return (
     <View style={styles.container}>
       <Logo style={styles.topCornerLogo} />
-      <Text style={styles.title}>Sprinklerify</Text>
-      <Text style={styles.label}>User guide:</Text>
-
-      <ScrollView style={styles.scroll} contentContainerStyle={{ padding: 16 }}>
+      <ImageBackground
+        source={require('./sprinkler.png')}
+        resizeMode="cover"
+        style={styles.central}
+      ></ImageBackground>
         <Text style={styles.guideText}>
-          Ensure to:
-          {"\n\n"}• Connect your sprinkler hardware properly
-          {"\n"}• Enable Bluetooth or Wi-Fi as needed
-          {"\n"}• Check for updates regularly
-          {"\n"}• Confirm your sprinkler code matches
-          {"\n"}• Review usage alerts and map view
+          An automatic sprinkler system in your neighborhood that activates when it detects fire.
         </Text>
-      </ScrollView>
 
       <TouchableOpacity
         style={styles.nextButton}
-        onPress={() => router.replace('/(auth)/button')}>
+        onPress={() => router.replace('/(auth)/secondGuide')}>
         <Text style={styles.nextButtonText}>Next →</Text>
       </TouchableOpacity>
     </View>
@@ -41,17 +36,23 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     maxHeight: 300,
   },
+  central: { width: 200, height: 200, borderRadius: 80, backgroundColor: "#fff", marginBottom: 24, marginLeft: 55, marginTop: 50 },
   guideText: {
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 22,
+    marginTop: 50,
+    fontFamily: 'Iowan Old Style',
+    marginLeft: 30,
+    marginRight: 30,
+
   },
   nextButton: {
     alignSelf: 'flex-end',
-    backgroundColor: '#d3d3d3',
+    backgroundColor: '#ADD8E6',
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 20,
-    marginTop: 20,
+    marginTop: 95,
   },
   nextButtonText: {
     fontSize: 14,
