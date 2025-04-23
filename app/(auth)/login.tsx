@@ -75,7 +75,7 @@ export default function WelcomeAuthScreen() {
         style={styles.logo}
         resizeMode="cover"
       ></ImageBackground>
-      <Text style={styles.title}>Sprinklerify</Text>
+      <Text style={styles.title}>AquaSave</Text>
 
       {/* Buttons or Form */}
       {mode === 'none' && (
